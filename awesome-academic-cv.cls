@@ -68,14 +68,14 @@
 % Define default accent colors
 
 
-\definecolor{basecolor}{HTML}{227FC1}
-\definecolor{linkcolor}{HTML}{227FC1}
+\definecolor{basecolor}{HTML}{7D5C7C}
+\definecolor{linkcolor}{HTML}{7D5C7C}
 \providecolor{lightcolor}{HTML}{b7a5e5}
 \providecolor{lighttext}{HTML}{444444}
 \definecolor{darkGrey}{HTML}{989898}
 
 % Set the template's base color and refresh derived theme colors.
-% Usage: \setbasecolor{461CAF}
+% Usage: \setbasecolor{7D5C7C}
 \newcommand*{\setbasecolor}[1]{%
   \definecolor{basecolor}{HTML}{#1}%
   \colorlet{accentcolor}{basecolor!90}%
@@ -83,13 +83,13 @@
 }
 
 % Set link color independently from base color.
-% Usage: \setlinkcolor{227FC1}
+% Usage: \setlinkcolor{7D5C7C}
 \newcommand*{\setlinkcolor}[1]{%
   \definecolor{linkcolor}{HTML}{#1}%
 }
 
 % Initialize the default theme palette.
-\setbasecolor{461CAF}
+\setbasecolor{7D5C7C}
 
 \if@showLinks
   \hypersetup{%
@@ -163,6 +163,7 @@
 \newcommand{\githubSymbol}{\faGithub}
 \newcommand{\gscholarSymbol}{\aiGoogleScholar}
 \newcommand{\dblpSymbol}{\aidblp}
+\newcommand{\orcidSymbol}{\aiOrcid}
 \newcommand{\twitterSymbol}{$\mathbb{X}$}
 
 \newcommand\link[2]{\color{linkcolor}\href{#1}{#2}\color{black}}
@@ -179,7 +180,7 @@
 \newcommand\user[2]{%
   \begingroup
   \edef\fullname{#1\space #2}%
-  \huge \textbf{\expandafter\gradientRGB\expandafter{\fullname}{34,127,193}{183,165,229}\color{black}}%
+  \huge \textbf{\expandafter\gradientRGB\expandafter{\fullname}{0,0,0}{183,165,229}\color{black}}%
   \endgroup
 }
 
@@ -193,8 +194,9 @@
 \newcommand{\sociallink}[3]{%
   \mbox{%
     \hspace{0.5em}%
-    \textcolor{symbolcolor}{#1}%
-    \ifstrempty{#3}{}{\,\link{#2}{#3}}%
+    \ifstrempty{#3}%
+      {\href{#2}{\textcolor{symbolcolor}{#1}}}%
+      {\textcolor{symbolcolor}{#1}\,\link{#2}{#3}}%
     \hspace{1em}%
   }%
 }
@@ -244,8 +246,8 @@
 \newcommand*{\email}[1]{\sociallink{\mailSymbol}{mailto:#1}{#1}}
 
 % Render a website link (optional)
-% Usage: \email{<email adress>}
-\newcommand*{\website}[1]{\sociallink{\faHome}{https://#1}{#1}}
+% Usage: \website{<full URL incl. https://>}
+\newcommand*{\website}[1]{\sociallink{\faHome}{#1}{}}           % Home icon only, links to URL
 
 % Render author's mobile phone (optional)
 % Usage: \smartphone{<mobile phone number>}
@@ -258,6 +260,10 @@
 % Render author's dblp (optional)
 % Usage: \linkedin{<linked-in-nick>}
 \newcommand*{\dblp}[1]{\sociallink{\dblpSymbol}{https://dblp.org/pid/#1}{}}
+
+% Render author's ORCID iD (optional)
+% Usage: \orcid{<orcid-id>}
+\newcommand*{\orcid}[1]{\sociallink{\orcidSymbol}{https://orcid.org/#1}{}}
 
 % Render author's twitter (optional)
 % Usage: \twitter{<twitter-id>}
